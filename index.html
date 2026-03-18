@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大漢書局板橋店｜參考書・文具・文化幣・新北板橋在地40年老店</title>
+  <meta name="description" content="大漢書局板橋店，新北市板橋區在地40年老書局。參考書、講義、自修、評量種類齊全，支援文化幣消費，1200點可享1800點優惠。Google評分4.6顆星，是家長與學生信任的購書首選。" />
+  <meta name="keywords" content="大漢書局,板橋書局,板橋參考書,新北參考書,文化幣書局,講義批發,自修書本,松江街書局,板橋文具" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #0f1117;
+      --dark2: #1a1c25;
+      --cream: #f7f3ed;
+      --cream2: #ede8e0;
+      --gold: #c9924a;
+      --gold2: #e8b06a;
+      --text: #2c2c2c;
+      --muted: #888;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream2); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      padding: 20px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(15,17,23,0.96);
+      backdrop-filter: blur(20px);
+      padding: 14px 40px;
+      box-shadow: 0 2px 40px rgba(0,0,0,0.3);
+    }
+    .nav-logo {
+      font-size: 1.25rem; font-weight: 700; color: #fff;
+      letter-spacing: 0.05em; text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold2); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); font-size: 0.9rem;
+      text-decoration: none; font-weight: 400;
+      transition: color 0.3s; letter-spacing: 0.03em;
+    }
+    .nav-links a:hover { color: var(--gold2); }
+    .nav-cta {
+      background: var(--gold); color: #fff;
+      padding: 9px 22px; border-radius: 100px;
+      font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--gold2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,146,74,0.4); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f1117 0%, #1a1c25 40%, #1e1608 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(201,146,74,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(201,146,74,0.06) 0%, transparent 40%),
+                        radial-gradient(circle at 60% 80%, rgba(201,146,74,0.05) 0%, transparent 35%);
+    }
+    .hero-lines {
+      position: absolute; inset: 0; overflow: hidden;
+    }
+    .hero-lines::before, .hero-lines::after {
+      content: '';
+      position: absolute;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(201,146,74,0.2), transparent);
+      top: 0;
+    }
+    .hero-lines::before { left: 15%; }
+    .hero-lines::after { right: 15%; }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1100px; margin: 0 auto;
+      padding: 120px 40px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,146,74,0.15); border: 1px solid rgba(201,146,74,0.3);
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+      color: var(--gold2); font-size: 0.8rem; font-weight: 500;
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+    .hero-h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900; color: #fff;
+      line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero-h1 .accent { color: var(--gold2); }
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.65); font-weight: 300;
+      line-height: 1.7; margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 0.88rem; color: rgba(255,255,255,0.4);
+      margin-bottom: 40px; letter-spacing: 0.04em;
+    }
+    .hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: #fff; padding: 14px 32px; border-radius: 100px;
+      font-size: 1rem; font-weight: 600; text-decoration: none;
+      transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 32px rgba(201,146,74,0.4);
+    }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,146,74,0.5); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.85); padding: 13px 32px; border-radius: 100px;
+      font-size: 1rem; font-weight: 500; text-decoration: none;
+      transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold2); background: rgba(201,146,74,0.08); }
+    .hero-stats {
+      display: flex; flex-direction: column; gap: 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px; padding: 40px; backdrop-filter: blur(10px);
+    }
+    .hero-stat { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num { font-size: 2.5rem; font-weight: 700; color: #fff; letter-spacing: -0.03em; }
+    .stat-num span { color: var(--gold2); }
+    .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.4); font-weight: 400; }
+    .stat-divider { height: 1px; background: rgba(255,255,255,0.07); }
+    .hero-culture-badge {
+      background: linear-gradient(135deg, rgba(201,146,74,0.2), rgba(201,146,74,0.05));
+      border: 1px solid rgba(201,146,74,0.3);
+      border-radius: 16px; padding: 16px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .culture-icon { font-size: 1.8rem; }
+    .culture-text strong { display: block; color: var(--gold2); font-size: 0.9rem; margin-bottom: 2px; }
+    .culture-text span { color: rgba(255,255,255,0.5); font-size: 0.78rem; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; color: var(--dark);
+      line-height: 1.2; letter-spacing: -0.02em;
+    }
+    .section-title .accent { color: var(--gold); }
+    .section-sub {
+      margin-top: 12px; font-size: 1rem; color: #666; line-height: 1.7; font-weight: 300;
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── TRUST BAND ── */
+    #trust {
+      background: var(--dark);
+      padding: 28px 40px;
+    }
+    .trust-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      gap: 60px; flex-wrap: wrap;
+    }
+    .trust-item { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+    .trust-item strong { color: #fff; }
+    .trust-dot { width: 4px; height: 4px; background: rgba(201,146,74,0.5); border-radius: 50%; }
+
+    /* ── SOCIAL PROOF ── */
+    #reviews { background: #fff; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .review-card {
+      background: var(--cream); border-radius: 20px; padding: 32px;
+      position: relative; transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid var(--cream2);
+    }
+    .review-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+    .review-stars { color: #f5a623; font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .review-text { font-size: 0.95rem; line-height: 1.75; color: #444; font-weight: 400; margin-bottom: 20px; }
+    .review-text::before { content: '"'; font-size: 2rem; color: var(--gold); line-height: 0; vertical-align: -0.5em; margin-right: 4px; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .review-info strong { display: block; font-size: 0.88rem; color: var(--dark); font-weight: 600; }
+    .review-info span { font-size: 0.78rem; color: var(--muted); }
+    .rating-summary {
+      display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+      background: var(--dark); border-radius: 24px; padding: 40px 48px;
+      margin-bottom: 48px; position: relative; overflow: hidden;
+    }
+    .rating-summary::before {
+      content: ''; position: absolute; right: -20px; top: -20px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,146,74,0.1), transparent);
+    }
+    .rating-big { font-size: 5rem; font-weight: 900; color: #fff; letter-spacing: -0.05em; line-height: 1; }
+    .rating-big span { color: var(--gold2); }
+    .rating-meta strong { display: block; color: var(--gold2); font-size: 0.9rem; margin-bottom: 4px; }
+    .rating-meta p { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+    .rating-stars-big { font-size: 1.5rem; color: #f5a623; margin: 8px 0; }
+    .google-badge {
+      display: flex; align-items: center; gap: 8px; margin-left: auto;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 20px; border-radius: 100px;
+      color: rgba(255,255,255,0.7); font-size: 0.82rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--cream); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .service-card {
+      background: #fff; border-radius: 20px; padding: 36px 28px;
+      transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+      border: 1px solid var(--cream2);
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.1); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(201,146,74,0.12), rgba(201,146,74,0.05));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 20px;
+    }
+    .service-title { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .service-desc { font-size: 0.9rem; color: #666; line-height: 1.7; font-weight: 400; }
+
+    /* ── WHY US ── */
+    #why {
+      background: var(--dark);
+      position: relative; overflow: hidden;
+    }
+    #why::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,146,74,0.07), transparent 60%);
+    }
+    #why .section-title { color: #fff; }
+    #why .section-sub { color: rgba(255,255,255,0.45); }
+    .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+    .why-card {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 36px;
+      transition: all 0.35s ease; position: relative; overflow: hidden;
+    }
+    .why-card:hover {
+      border-color: rgba(201,146,74,0.3);
+      background: rgba(201,146,74,0.05);
+      transform: translateY(-4px);
+    }
+    .why-num {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .why-icon { font-size: 2rem; margin-bottom: 12px; }
+    .why-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .why-desc { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+
+    /* ── ABOUT ── */
+    #about { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-image-wrap {
+      position: relative; border-radius: 24px; overflow: hidden;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--dark), #1e1608);
+    }
+    .about-image-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .about-year { font-size: 5rem; font-weight: 900; color: var(--gold2); opacity: 0.15; letter-spacing: -0.05em; }
+    .about-year-label { font-size: 1.5rem; font-weight: 700; color: #fff; text-align: center; line-height: 1.4; }
+    .about-year-sub { font-size: 0.9rem; color: rgba(255,255,255,0.4); }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .about-tag {
+      background: var(--cream); border: 1px solid var(--cream2);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 0.83rem; color: #555; font-weight: 500;
+    }
+    .about-tag.highlight {
+      background: linear-gradient(135deg, rgba(201,146,74,0.15), rgba(201,146,74,0.05));
+      border-color: rgba(201,146,74,0.3); color: var(--gold);
+    }
+    .about-p { font-size: 1rem; line-height: 1.9; color: #555; font-weight: 400; margin-top: 16px; }
+
+    /* ── CULTURE COINS ── */
+    #culture {
+      background: linear-gradient(135deg, #1a0f00, #2a1800, #1a0f00);
+      position: relative; overflow: hidden;
+    }
+    #culture::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(201,146,74,0.12), transparent 60%),
+                  radial-gradient(ellipse at 80% 30%, rgba(201,146,74,0.06), transparent 50%);
+    }
+    #culture .section-title { color: #fff; }
+    .culture-content { position: relative; z-index: 1; }
+    .culture-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .culture-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,146,74,0.2);
+      border-radius: 20px; padding: 32px;
+      text-align: center; transition: all 0.35s;
+    }
+    .culture-card:hover {
+      background: rgba(201,146,74,0.1);
+      border-color: rgba(201,146,74,0.4);
+      transform: translateY(-6px);
+    }
+    .culture-card .cc-icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .culture-card .cc-num { font-size: 2rem; font-weight: 900; color: var(--gold2); letter-spacing: -0.03em; }
+    .culture-card .cc-label { font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-top: 6px; line-height: 1.5; }
+    .culture-tip {
+      background: rgba(201,146,74,0.1); border: 1px solid rgba(201,146,74,0.25);
+      border-radius: 16px; padding: 20px 28px; margin-top: 32px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .culture-tip-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .culture-tip-text { font-size: 0.92rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+    .culture-tip-text strong { color: var(--gold2); }
+
+    /* ── MAP & INFO ── */
+    #location { background: var(--cream); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 48px; }
+    .map-wrap {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      height: 420px; position: relative;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; }
+    .info-card {
+      background: #fff; border-radius: 20px; padding: 40px;
+      border: 1px solid var(--cream2);
+    }
+    .info-item {
+      display: flex; gap: 16px; padding: 18px 0;
+      border-bottom: 1px solid var(--cream2);
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-icon-wrap {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(201,146,74,0.12), rgba(201,146,74,0.05));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .info-content strong { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+    .info-content p { font-size: 0.95rem; color: #444; line-height: 1.6; }
+    .info-content a { color: var(--dark); text-decoration: none; font-weight: 600; }
+    .info-content a:hover { color: var(--gold); }
+    .hours-table { font-size: 0.88rem; color: #555; }
+    .hours-row { display: flex; justify-content: space-between; gap: 20px; padding: 3px 0; }
+    .hours-row .day { color: #888; }
+    .hours-row .time { font-weight: 600; color: #333; }
+    .hours-row .closed { color: #ccc; }
+    .nav-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--dark); color: #fff;
+      padding: 14px; border-radius: 14px; margin-top: 20px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      transition: all 0.3s;
+    }
+    .nav-btn:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,146,74,0.4); }
+
+    /* ── FINAL CTA ── */
+    #cta {
+      background: var(--dark);
+      text-align: center; padding: 120px 40px;
+      position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(201,146,74,0.08), transparent 70%);
+    }
+    .cta-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .cta-sup { font-size: 0.8rem; letter-spacing: 0.15em; color: var(--gold); font-weight: 600; text-transform: uppercase; margin-bottom: 20px; }
+    .cta-h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: #fff; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 16px; }
+    .cta-h2 .accent { color: var(--gold2); }
+    .cta-p { color: rgba(255,255,255,0.45); font-size: 1rem; line-height: 1.7; margin-bottom: 48px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cta-btn-phone {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold); color: #fff;
+      padding: 16px 36px; border-radius: 100px;
+      font-size: 1.05rem; font-weight: 700; text-decoration: none;
+      transition: all 0.3s; box-shadow: 0 8px 32px rgba(201,146,74,0.4);
+    }
+    .cta-btn-phone:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 16px 48px rgba(201,146,74,0.5); }
+    .cta-btn-line {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #06c755; color: #fff;
+      padding: 16px 36px; border-radius: 100px;
+      font-size: 1.05rem; font-weight: 700; text-decoration: none;
+      transition: all 0.3s; box-shadow: 0 8px 32px rgba(6,199,85,0.25);
+    }
+    .cta-btn-line:hover { background: #05b34d; transform: translateY(-2px); box-shadow: 0 16px 48px rgba(6,199,85,0.35); }
+    .cta-note { margin-top: 24px; font-size: 0.82rem; color: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080a0e;
+      padding: 48px 40px 32px;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 40px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-wrap: wrap;
+    }
+    .footer-brand .brand-name { font-size: 1.3rem; font-weight: 700; color: #fff; }
+    .footer-brand .brand-name span { color: var(--gold2); }
+    .footer-brand p { font-size: 0.83rem; color: rgba(255,255,255,0.35); margin-top: 8px; max-width: 260px; line-height: 1.6; }
+    .footer-links h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+    .footer-links a { display: block; font-size: 0.88rem; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold2); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 24px; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.2); }
+    .google-review-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.08); padding: 6px 14px; border-radius: 100px;
+      transition: all 0.3s;
+    }
+    .google-review-link:hover { color: #f5a623; border-color: rgba(245,166,35,0.3); }
+
+    /* ── FLOATING BUTTON ── */
+    .float-btn {
+      position: fixed; bottom: 32px; right: 32px; z-index: 9998;
+      display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+    }
+    .float-call {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--gold); color: #fff;
+      padding: 14px 22px; border-radius: 100px;
+      font-size: 0.9rem; font-weight: 700; text-decoration: none;
+      box-shadow: 0 8px 32px rgba(201,146,74,0.5);
+      transition: all 0.3s; animation: floatPulse 3s infinite;
+    }
+    @keyframes floatPulse { 0%,100%{box-shadow:0 8px 32px rgba(201,146,74,0.5)} 50%{box-shadow:0 8px 48px rgba(201,146,74,0.7)} }
+    .float-call:hover { transform: scale(1.05) translateY(-2px); }
+    .float-maps {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      transition: all 0.3s;
+    }
+    .float-maps:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+
+    /* ── MOBILE NAV ── */
+    #mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15,17,23,0.98); z-index: 9997; backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a { font-size: 1.5rem; color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 600; }
+    #mobile-menu a:hover { color: var(--gold2); }
+    .close-btn { position: absolute; top: 20px; right: 24px; font-size: 2rem; color: #fff; cursor: pointer; background: none; border: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .culture-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      section { padding: 70px 20px; }
+      #navbar { padding: 16px 20px; }
+      #navbar.scrolled { padding: 12px 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero-content { grid-template-columns: 1fr; padding: 100px 20px 60px; gap: 40px; }
+      .hero-stats { flex-direction: row; flex-wrap: wrap; gap: 20px; }
+      .trust-inner { gap: 20px; justify-content: flex-start; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .culture-cards { grid-template-columns: 1fr; }
+      .location-grid { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .float-btn { bottom: 20px; right: 16px; }
+      .rating-summary { flex-direction: column; gap: 16px; }
+      .google-badge { margin-left: 0; }
+      .hero-h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">大漢<span>書局</span></a>
+  <div class="nav-links">
+    <a href="#reviews">顧客評價</a>
+    <a href="#services">服務項目</a>
+    <a href="#culture">文化幣</a>
+    <a href="#location">交通資訊</a>
+  </div>
+  <a href="tel:0222510576" class="nav-cta">📞 立即來電</a>
+  <div class="nav-hamburger" onclick="document.getElementById('mobile-menu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div id="mobile-menu">
+  <button class="close-btn" onclick="document.getElementById('mobile-menu').classList.remove('open')">✕</button>
+  <a href="#reviews" onclick="document.getElementById('mobile-menu').classList.remove('open')">顧客評價</a>
+  <a href="#services" onclick="document.getElementById('mobile-menu').classList.remove('open')">服務項目</a>
+  <a href="#culture" onclick="document.getElementById('mobile-menu').classList.remove('open')">文化幣</a>
+  <a href="#location" onclick="document.getElementById('mobile-menu').classList.remove('open')">交通資訊</a>
+  <a href="tel:0222510576" style="background:var(--gold);padding:14px 32px;border-radius:100px;font-size:1.1rem;color:#fff;">📞 撥打電話</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">板橋在地40年老書局</div>
+      <h1 class="hero-h1">學習路上<br><span class="accent">最可靠的</span><br>書籍夥伴</h1>
+      <p class="hero-tagline">參考書・講義・自修・評量，一站備齊<br>新北板橋首選書局，服務無數學子成長</p>
+      <p class="hero-sub">新北市板橋區松江街72巷1號 ✦ Google 評分 4.6 ⭐</p>
+      <div class="hero-cta-group">
+        <a href="tel:0222510576" class="btn-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.19 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.06 8a16 16 0 006.94 6.94l1.38-1.38a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          立即來電
+        </a>
+        <a href="#services" class="btn-outline">
+          查看服務
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num">4.<span>6</span></div>
+        <div class="stat-label">⭐ Google 平均評分</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-num">277<span>+</span></div>
+        <div class="stat-label">真實顧客評論</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <div class="stat-num">40<span>年</span></div>
+        <div class="stat-label">在地深耕服務</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-culture-badge">
+        <div class="culture-icon">🪙</div>
+        <div class="culture-text">
+          <strong>支援文化幣消費</strong>
+          <span>1200點 → 享 1800點優惠</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAND ═══ -->
+<div id="trust">
+  <div class="trust-inner">
+    <div class="trust-item"><strong>📚 書籍種類齊全</strong></div>
+    <div class="trust-dot"></div>
+    <div class="trust-item"><strong>🏫 中小學 ✦ 高中</strong> 全涵蓋</div>
+    <div class="trust-dot"></div>
+    <div class="trust-item"><strong>🪙 文化幣</strong> 官方特約</div>
+    <div class="trust-dot"></div>
+    <div class="trust-item"><strong>🏪 批發零售</strong> 均可服務</div>
+    <div class="trust-dot"></div>
+    <div class="trust-item">新北市板橋 <strong>40年老店</strong></div>
+  </div>
+</div>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">顧客口碑</span>
+      <h2 class="section-title">277 位家長與學生<br>的<span class="accent">真實心聲</span></h2>
+    </div>
+
+    <div class="rating-summary reveal">
+      <div>
+        <div class="rating-big">4.<span>6</span></div>
+        <div class="rating-stars-big">★★★★★</div>
+      </div>
+      <div class="rating-meta">
+        <strong>Google 官方評分</strong>
+        <p>277 則真實顧客評論</p>
+        <p style="margin-top:8px;color:rgba(255,255,255,0.35);font-size:0.8rem;">板橋區書局類別 Top 評分</p>
+      </div>
+      <div class="google-badge">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0124 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 01-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+        Google 評論認證
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">新北參考書店批發龍頭，店面亦可零售，種類齊全，服務優質，開學季時人聲鼎沸。每學期都固定來這採購，從沒讓我失望過！</p>
+        <div class="review-author">
+          <div class="review-avatar">李</div>
+          <div class="review-info">
+            <strong>李樂蒂</strong>
+            <span>2023 年 1 月</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">在地的老店，參考書籍總類齊全，附近很多小補習班、家教班，也幾乎都在這拿練習講義，老闆人很客氣親切，是我每學期的固定採購地點。</p>
+        <div class="review-author">
+          <div class="review-avatar">K</div>
+          <div class="review-info">
+            <strong>Kelly Chang</strong>
+            <span>2023 年 2 月</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">參考書超級多！老闆人很好很親切，國中國小買自修講義課外教材的好地方。老闆親切的問候，讓人在陰雨綿綿的寒冬中感到窩心，是一間有溫度的書局。</p>
+        <div class="review-author">
+          <div class="review-avatar">W</div>
+          <div class="review-info">
+            <strong>WMX</strong>
+            <span>2023 年 9 月</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">服務項目</span>
+      <h2 class="section-title">從小學到高中<br><span class="accent">一站備齊</span>所有學習資源</h2>
+      <p class="section-sub">超過數千種書籍，各大出版社均有供應，讓您省時省力</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">📖</div>
+        <h3 class="service-title">各科參考書</h3>
+        <p class="service-desc">國小・國中・高中各科目參考書，涵蓋所有主要出版社版本，選擇最完整、庫存最齊全。</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📝</div>
+        <h3 class="service-title">講義・自修</h3>
+        <p class="service-desc">各版本講義、自修教材，讓學生在課後能有效率地複習與預習，打好學習基礎。</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📋</div>
+        <h3 class="service-title">評量・測驗卷</h3>
+        <p class="service-desc">各科評量卷、段考模擬卷，配合學校進度，幫助學生掌握考試方向，提升成績表現。</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏫</div>
+        <h3 class="service-title">補習班批發供應</h3>
+        <p class="service-desc">提供補習班、家教班批量訂購服務，專屬優惠折扣，長期合作歡迎洽詢，配送穩定。</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🪙</div>
+        <h3 class="service-title">文化幣特約商家</h3>
+        <p class="service-desc">政府文化幣官方特約商家，13–22歲青年消費可享獨立書店點數放大優惠，1200點用出1800點價值。</p>
+      </div>
+     </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why">
+  <div class="section-inner" style="position:relative;z-index:1">
+    <div class="reveal">
+      <span class="section-label">為什麼選擇我們</span>
+      <h2 class="section-title">板橋家長與學生<br>40年的<span class="accent">信任選擇</span></h2>
+      <p class="section-sub">不只是書局，更是陪伴每一位孩子學習成長的夥伴</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <p class="why-num">01 · 專業</p>
+        <div class="why-icon">🎯</div>
+        <h3 class="why-title">40年深耕，專業可信賴</h3>
+        <p class="why-desc">在地超過40年的深耕經驗，對各出版社書籍瞭若指掌。不確定買哪本？問老闆，馬上為您推薦最合適的版本。</p>
+      </div>
+      <div class="why-card reveal">
+        <p class="why-num">02 · 齊全</p>
+        <div class="why-icon">📚</div>
+        <h3 class="why-title">書籍種類最完整</h3>
+        <p class="why-desc">從小學到高中，涵蓋所有科目、所有出版社版本。找不到的書也可以詢問，我們盡力為您尋找或代訂。</p>
+      </div>
+      <div class="why-card reveal">
+        <p class="why-num">03 · 在地</p>
+        <div class="why-icon">📍</div>
+        <h3 class="why-title">板橋在地老店，值得信賴</h3>
+        <p class="why-desc">新北板橋在地老店，是無數學子從小讀書的記憶。親切的在地服務，讓每一位顧客感受到家的溫度。</p>
+      </div>
+      <div class="why-card reveal">
+        <p class="why-num">04 · 優惠</p>
+        <div class="why-icon">💰</div>
+        <h3 class="why-title">折扣優惠，價格親民</h3>
+        <p class="why-desc">提供書籍折扣優惠，文化幣消費更有獨立書店點數放大方案，讓每一分錢都花在刀口上，性價比最高。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <div class="about-image-overlay">
+          <div class="about-year">40</div>
+          <div class="about-year-label">四十年<br>在地堅守</div>
+          <div class="about-year-sub">新北板橋 ✦ 松江街</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="section-label">關於我們</span>
+        <h2 class="section-title">一間有<span class="accent">溫度</span>的書局</h2>
+        <p class="about-p">大漢書局在新北市板橋區松江街扎根超過40年，見證了無數學子的成長歷程。從孩子國小入學，到國中升學、高中備考，我們始終在這裡守候。</p>
+        <p class="about-p">「找不到的書，問老闆！」這不只是一句口號，更是我們對每一位顧客的承諾。老闆親切熱情，不僅幫您找書，更能根據您孩子的學習需求，給予最適合的建議。</p>
+        <p class="about-p">我們深信，好的書籍是學習路上最珍貴的資源。大漢書局將持續提供最齊全的書籍選擇，以最親切的服務，陪伴板橋每一個家庭。</p>
+        <div class="about-tags">
+          <span class="about-tag highlight">⭐ 4.6 Google高評分</span>
+          <span class="about-tag highlight">🪙 文化幣特約商家</span>
+          <span class="about-tag">📚 書籍齊全</span>
+          <span class="about-tag">🏫 補習班合作</span>
+          <span class="about-tag">👨‍👩‍👧 家長首選</span>
+          <span class="about-tag">💛 在地老店</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CULTURE COINS ═══ -->
+<section id="culture">
+  <div class="section-inner culture-content">
+    <div class="reveal">
+      <span class="section-label" style="color:var(--gold2)">文化幣優惠</span>
+      <h2 class="section-title" style="color:#fff">文化幣在大漢書局<br><span style="color:var(--gold2)">越買越划算</span></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.45)">政府發放文化幣，在大漢書局消費享獨立書店點數放大方案</p>
+    </div>
+    <div class="culture-cards">
+      <div class="culture-card reveal">
+        <div class="cc-icon">🎁</div>
+        <div class="cc-num">1,200</div>
+        <div class="cc-label">政府發放<br>16–22歲青年每人點數</div>
+      </div>
+      <div class="culture-card reveal">
+        <div class="cc-icon">✨</div>
+        <div class="cc-num">1,800</div>
+        <div class="cc-label">在大漢書局消費<br>享獨立書店點數放大優惠</div>
+      </div>
+      <div class="culture-card reveal">
+        <div class="cc-icon">🪙</div>
+        <div class="cc-num">+600</div>
+        <div class="cc-label">額外多賺<br>消費2點回饋1點</div>
+      </div>
+    </div>
+    <div class="culture-tip reveal">
+      <div class="culture-tip-icon">💡</div>
+      <div class="culture-tip-text">
+        <strong>如何使用？</strong> 13–22歲青年每年可領取文化幣，至大漢書局消費可享「獨立書店點數放大」優惠，消費 2 點即回饋 1 點，讓 <strong>1,200 點用出 1,800 點</strong>的價值！截止日期 2026 年 12 月 31 日。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATION ═══ -->
+<section id="location">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">交通與聯絡</span>
+      <h2 class="section-title">來店<span class="accent">找到我們</span></h2>
+      <p class="section-sub">新北市板橋區，交通便利，歡迎親自到店選購</p>
+    </div>
+    <div class="location-grid">
+      <div class="map-wrap reveal">
+        <iframe
+          src="https://maps.google.com/maps?q=新北市板橋區松江街72巷1號&output=embed&z=16"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="reveal">
+        <div class="info-card">
+          <div class="info-item">
+            <div class="info-icon-wrap">📍</div>
+            <div class="info-content">
+              <strong>地址</strong>
+              <p>新北市板橋區松江街72巷1號</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon-wrap">📞</div>
+            <div class="info-content">
+              <strong>電話</strong>
+              <p><a href="tel:0222510576">02-2251-0576</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon-wrap">🕐</div>
+            <div class="info-content">
+              <strong>營業時間</strong>
+              <div class="hours-table" style="margin-top:6px">
+                <div class="hours-row"><span class="day">週一</span><span class="time">09:00 – 21:00</span></div>
+                <div class="hours-row"><span class="day">週二</span><span class="time">09:00 – 21:00</span></div>
+                <div class="hours-row"><span class="day">週三</span><span class="time">09:00 – 21:00</span></div>
+                <div class="hours-row"><span class="day">週四</span><span class="time">09:00 – 21:00</span></div>
+                <div class="hours-row"><span class="day">週五</span><span class="time">09:00 – 21:00</span></div>
+                <div class="hours-row"><span class="day">週六</span><span class="time">10:00 – 17:00</span></div>
+                <div class="hours-row"><span class="day">週日</span><span class="closed">公休</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon-wrap">💳</div>
+            <div class="info-content">
+              <strong>付款方式</strong>
+              <p>現金 ／ 文化幣</p>
+            </div>
+          </div>
+          <a href="https://maps.app.goo.gl/f2cdwHZoHGbhxeQEA" target="_blank" class="nav-btn">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            在 Google Maps 開啟導航
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section id="cta">
+  <div class="cta-content reveal">
+    <p class="cta-sup">開學季來臨</p>
+    <h2 class="cta-h2">準備好了嗎？<br>讓<span class="accent">大漢書局</span>幫你備好一切</h2>
+    <p class="cta-p">參考書、講義、自修、評量，全都在這裡等您。歡迎來電詢問或直接到店選購，我們很樂意為您服務。</p>
+    <div class="cta-buttons">
+      <a href="tel:0222510576" class="cta-btn-phone">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.19 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.06 8a16 16 0 006.94 6.94l1.38-1.38a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        撥打電話 02-2251-0576
+      </a>
+      <a href="https://maps.app.goo.gl/f2cdwHZoHGbhxeQEA" target="_blank" class="cta-btn-line">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Google Maps 導航
+      </a>
+    </div>
+    <p class="cta-note">週一至週五 09:00–21:00 ・週六 10:00–17:00 ・週日公休</p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-name">大漢<span>書局</span>（板橋店）</div>
+        <p>新北市板橋區在地40年書局，提供最齊全的參考書籍，支援文化幣消費，服務無數學子成長。</p>
+      </div>
+      <div class="footer-links">
+        <h4>服務</h4>
+        <a href="#services">參考書・講義</a>
+        <a href="#services">評量・自修</a>
+        <a href="#culture">文化幣消費</a>
+        <a href="#services">補習班批發</a>
+      </div>
+      <div class="footer-links">
+        <h4>資訊</h4>
+        <a href="#location">交通位置</a>
+        <a href="#location">營業時間</a>
+        <a href="tel:0222510576">聯絡電話</a>
+        <a href="#reviews">顧客評價</a>
+      </div>
+      <div class="footer-links">
+        <h4>聯絡</h4>
+        <a href="tel:0222510576">📞 02-2251-0576</a>
+        <a href="https://maps.app.goo.gl/f2cdwHZoHGbhxeQEA" target="_blank">📍 Google Maps</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 大漢書局（板橋店）. All rights reserved.</p>
+      <a href="https://maps.app.goo.gl/f2cdwHZoHGbhxeQEA" target="_blank" class="google-review-link">
+        ⭐ 在 Google 留下評價
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ FLOATING BUTTON ═══ -->
+<div class="float-btn">
+  <a href="https://maps.app.goo.gl/f2cdwHZoHGbhxeQEA" target="_blank" class="float-maps" title="Google Maps 導航">
+    📍
+  </a>
+  <a href="tel:0222510576" class="float-call">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.19 2 2 0 012.08 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.06 8a16 16 0 006.94 6.94l1.38-1.38a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    立即來電
+  </a>
+</div>
+
+<script>
+  // ── Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) { navbar.classList.add('scrolled'); }
+    else { navbar.classList.remove('scrolled'); }
+  });
+
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        const delay = (entry.target.closest('.reviews-grid, .services-grid, .why-grid, .culture-cards')
+          ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 100
+          : 0);
+        setTimeout(() => { entry.target.classList.add('visible'); }, delay);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
